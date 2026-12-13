@@ -24,6 +24,10 @@ bunx --bun skills update
 
 Updates all installed skills; pass a name to update one (`bunx --bun skills update design-readiness`). The CLI has no version pinning — `update` re-fetches whatever is at the head of each source repo — so review the diff after updating.
 
+## Skill Frontmatter
+
+Use `name` and `description` for discovery in both Claude Code and Codex. See [Portable skill frontmatter](docs/skill-frontmatter.md) for the six standard fields, client differences, and a minimal example.
+
 ## Skill Self-Containment
 
 Every skill in this repo installs standalone. Cross-skill file references (`../other-skill/DOC.md`) are an antipattern: the [skills CLI](https://github.com/vercel-labs/skills) installs skills individually (`--skill <name>`, `skills use`, direct skill URLs) with no dependency resolution, so a link into a sibling skill directory dangles unless the whole repo happens to be installed. Shared docs are instead vendored into each skill that needs them, marked with a provenance comment (`<!-- Vendored verbatim from ... -->`). Vendored copies are updated by re-copying their source, never by editing in place.

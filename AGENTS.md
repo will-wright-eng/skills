@@ -19,7 +19,7 @@ bash scripts/scan_skills.sh [skill...]                        # static security 
 
 `.github/workflows/skill-scan.yml` runs `scan_skills.sh` on PRs over the skills the PR adds or modifies and upserts a sticky PR comment with the findings. The scanner version is pinned in the script; rule tuning lives in `scripts/skill-scanner-policy.yaml`.
 
-Skill directories are validated against the [agentskills.io spec](https://agentskills.io/specification) via `bash scripts/validate_skill.sh skills/<name>` — run locally by the `agentskills-validate` prek hook (requires `uv`) and in CI by `.github/workflows/validate-skills.yml`. The script strips Claude Code frontmatter extensions (`argument-hint`, `context`, etc. — see `CLAUDE_CODE_FIELDS` in the script) from a temp copy before running `uvx --from skills-ref agentskills validate`, since the spec disallows them; skills using those fields are a deliberate spec deviation and can't be uploaded to claude.ai as-is.
+Skill directories are validated against the [agentskills.io spec](https://agentskills.io/specification) via `bash scripts/validate_skill.sh skills/<name>` — run locally by the `agentskills-validate` prek hook (requires `uv` and `jq`) and in CI by `.github/workflows/validate-skills.yml`. Validate original skills as written. Keep argument guidance in the skill body. Only for skills listed in `scripts/replicated-skills.json`, the validator strips Claude Code extensions from a temporary copy to preserve upstream files.
 
 Codespell false positives go in `.codespell-ignore`. Markdownlint disables MD013 (line length), MD033 (inline HTML), MD041 (first-line heading), and MD003/MD020/MD021 — headings ending in `#` (e.g. `## C#`) are misparsed as closed ATX, which the MD020 fixer mangles and MD003 false-flags.
 
