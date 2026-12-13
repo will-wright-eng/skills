@@ -1,6 +1,11 @@
 ---
 name: autoresearch-verify
-description: Checks whether a repository fits the autoresearch method (an autonomous experiment loop that edits a bounded scope, scores each candidate, and keeps or reverts the commit), then builds the repo-specific verifier script the loop is scored against. The script has three modes — `light` (per-candidate metric), `heavy` (integrity conditions on candidates that pass light) and `blind` (a held-out check only the human runs) — rejects edits outside the mutable scope, measures run-to-run noise, and owns the results log. Run before autoresearch-program. Use when a user wants to add autonomous experimentation to a project, asks about autoresearch or whether a repo suits it, or wants to build or rebuild the verifier for an autoresearch loop.
+description: Use when assessing whether a repo suits autoresearch, setting up autonomous experiments, or building a verifier. Check feasibility, then build and test the verifier before running autoresearch-program.
+compatibility: Building the verifier requires a Git repository with a repeatable automated evaluation. Verifier tests start from a clean working tree.
+metadata:
+  author: will-wright-eng
+  category: Autoresearch
+  short-description: Build and test an experiment verifier
 ---
 
 # Autoresearch Verify

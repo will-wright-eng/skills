@@ -1,7 +1,11 @@
 ---
 name: assess-test-suite
-description: Assess a project's test suite against the verification practice in "How the Claude Code team thinks about verification" — classifies every test on two axes (scope unit/integration/E2E × oracle interaction/example/snapshot/property/differential) plus health tags (flaky, slow, cannot-fail, not agent-runnable), maps user-facing features to E2E coverage, then proposes a ranked refactor toward E2E, property and differential tests, closing with a short note on what the refactor does to CI/CD runtime. Writes the assessment only on confirmation and never edits tests. Use when the user wants to "assess the test suite", "audit our tests", know "are our tests any good" or "which tests are worth writing", plan a test strategy or test refactor, deal with too many mocks or unit tests or with flaky tests, or make a test suite a reliable feedback loop for coding agents.
-argument-hint: "[<path-to-package-or-test-dir>]"
+description: Use when asked to audit a test suite, plan a test strategy, or identify flaky tests, excessive mocks, or coverage gaps. Map tests to user-facing features and rank improvements by value and CI cost. Leave tests unchanged.
+compatibility: An authenticated gh CLI provides GitHub Actions history. Without it, CI estimates are labeled.
+metadata:
+  author: will-wright-eng
+  category: Auditing
+  short-description: Audit test coverage and rank improvements
 ---
 
 <what-to-do>
@@ -27,7 +31,7 @@ The article describes how one team verifies changes when about 90% of its code i
 
 ## Input
 
-An optional path to a package or test directory. Without one, assess the whole repo; in a monorepo, classify per package and report per package.
+Accept an optional path to a package or test directory. Without a path, assess the whole repo. In a monorepo, classify and report tests per package.
 
 ## Ground rules
 

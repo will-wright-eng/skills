@@ -1,6 +1,11 @@
 ---
 name: autoresearch-program
 description: Generates `program.md` at the repo root from the autoresearch program template — the operating directive a fresh agent session follows to run an autonomous experiment loop, with scope, verifier commands, a noise-aware acceptance rule and stop conditions filled in. Run after autoresearch-verify has built and tested the verifier script. Use when a user wants to generate or regenerate the loop directive for an autoresearch run, or is ready to start an autoresearch loop.
+compatibility: Requires a clean Git working tree and a tested verifier committed on the default branch.
+metadata:
+  author: will-wright-eng
+  category: Autoresearch
+  short-description: Generate program.md for an experiment loop
 ---
 
 # Autoresearch Program

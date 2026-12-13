@@ -1,6 +1,10 @@
 ---
 name: distill-adrs
 description: Distill existing implementation markdown documents (plans, design docs, RFCs) into Architecture Decision Records (ADRs). Extracts candidate decisions, verifies each against the code, and confirms them one at a time before writing. Use when implementation docs have accumulated and the durable decisions inside them should be captured as ADRs.
+metadata:
+  author: will-wright-eng
+  category: Design & Documentation
+  short-description: Extract architecture decisions from project documents
 ---
 
 <what-to-do>

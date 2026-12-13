@@ -1,6 +1,11 @@
 ---
 name: anneal
-description: Decompose a god module into stable and volatile pieces whose boundaries match how the code actually changes. Locates hotspots with the hc CLI (decay-weighted churn × complexity quadrants), autopsies the chosen file along three evidence axes (symbol co-change, consumer slices, internal references), interviews through each proposed seam one at a time, and delivers a strangler-fig migration plan with a measurable hc baseline. Use when a file is a "god module" or "god file", one file soaks up every change, a module needs splitting, or the user wants to isolate hot code or reduce churn concentration.
+description: Use when a god module needs splitting, one file absorbs most changes, or churn is concentrated in a hotspot. Analyze change history and dependencies, then plan a staged migration that separates volatile code from stable code.
+compatibility: Requires Git history. The optional hc CLI adds decay weighting and rename tracking.
+metadata:
+  author: will-wright-eng
+  category: Refactoring
+  short-description: Plan a module split using Git history
 ---
 
 <what-to-do>

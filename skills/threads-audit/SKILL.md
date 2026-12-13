@@ -1,6 +1,11 @@
 ---
 name: threads-audit
 description: Audit whether the changes in this repository match what was asked of the coding agents, by comparing the intent in captured Atuin threads, across every agent, with the git changes of the same window. Use before a release, or when asked whether recent changes do what was intended.
+compatibility: Requires Git, jq, and an Atuin CLI with the threads command and captured agent sessions.
+metadata:
+  author: will-wright-eng
+  category: Auditing
+  short-description: Compare agent requests with Git changes
 ---
 
 # Threads audit

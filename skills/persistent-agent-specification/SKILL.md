@@ -1,7 +1,11 @@
 ---
 name: persistent-agent-specification
 description: Write or review one SPECIFICATION.md for a persistent agent or multi-agent system through a guided interview. Use when designing an unattended, recurring or resumable agent, choosing a harness or coordination pattern, defining autonomy and recovery, or reviewing an existing agent specification.
-argument-hint: "[<path-to-existing-specification.md>]"
+compatibility: Technology recommendations require access to current primary documentation. The technology-agnostic interview skips this step.
+metadata:
+  author: will-wright-eng
+  category: Agent Scaffolding
+  short-description: Write or review a persistent agent specification
 ---
 
 # Persistent agent specification
@@ -10,7 +14,7 @@ Produce one engineering specification for the entire system in any domain. Keep 
 
 ## Start from available evidence
 
-Read [the specification format](SPECIFICATION-FORMAT.md). With a path, review that file in place. If missing, ask for the intended path. Otherwise look for root `SPECIFICATION.md` and offer to review it before proposing a replacement. Default a new document to that path. Treat any existing system and role documents as inputs only.
+Read [the specification format](SPECIFICATION-FORMAT.md). Accept an optional path to an existing specification. Review that file in place. If the supplied path does not exist, ask for the intended path. Without a path, look for root `SPECIFICATION.md` and offer to review it before proposing a replacement. Default a new document to that path. Treat any existing system and role documents as inputs only.
 
 Read relevant project instructions, code, tests and configuration first. Separate observed behavior, user decisions and proposed changes. For a review, report the most consequential gaps first with evidence and suggested fixes. Ask only about unresolved decisions. A review can end with findings alone.
 

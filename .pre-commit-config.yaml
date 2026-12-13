@@ -13,7 +13,7 @@ repos:
       # Replicated skills are byte-for-byte upstream copies; keep every fixer off them.
       # Mirror of scripts/replicated-skills.json — add new replicated skills to both.
       - id: end-of-file-fixer
-        exclude: &replicated_skills ^skills/(codebase-design|domain-modeling|grilling|improve-codebase-architecture|karpathy-guidelines|ponytail|worktrunk)/
+        exclude: &replicated_skills ^skills/(codebase-design|domain-modeling|karpathy-guidelines|ponytail|worktrunk)/
       - id: pretty-format-json
         args: [--autofix, --no-ensure-ascii, --no-sort-keys]
       - id: trailing-whitespace
@@ -63,7 +63,7 @@ repos:
     hooks:
       - id: agentskills-validate
         name: agentskills validate
-        description: Validate skill directories against the agentskills.io spec (Claude Code frontmatter extensions stripped first)
+        description: Validate skill directories against the agentskills.io spec (strip Claude Code extensions only for replicated skills)
         language: system
         files: ^skills/[^/]+/
         entry: bash scripts/validate_skill.sh

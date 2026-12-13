@@ -13,10 +13,8 @@
     "./skills/state-machine-audit",
     "./skills/assess-test-suite",
     "./skills/persistent-agent-specification",
-    "./skills/improve-codebase-architecture",
     "./skills/codebase-design",
     "./skills/domain-modeling",
-    "./skills/grilling",
     "./skills/karpathy-guidelines",
     "./skills/ponytail",
     "./skills/worktrunk"

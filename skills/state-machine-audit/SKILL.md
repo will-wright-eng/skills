@@ -1,6 +1,11 @@
 ---
 name: state-machine-audit
 description: Find the explicit and implicit state machines in a codebase, classify each as explicit or implicit with evidence, document states/invariants/transition tables, prove which invalid states are reachable (including via retries and concurrency), then fix confirmed bugs with regression tests. Use when asked to audit state handling, find state bugs, map state machines, or "find the implicit state machines in my app".
+compatibility: Verifying fixes requires the project test runner and its dependencies.
+metadata:
+  author: will-wright-eng
+  category: Auditing
+  short-description: Trace state transitions and test invalid states
 ---
 
 # State Machine Audit
