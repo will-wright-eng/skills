@@ -117,19 +117,10 @@ From [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/e
 
 | Skill | Purpose |
 | --- | --- |
-| `improve-codebase-architecture` | Scan for deepening opportunities — refactors that turn shallow modules into deep ones — present them as a visual HTML report, then grill through whichever one you pick. User-invoked only. |
 | `codebase-design` | Shared deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) and principles, plus guides for deepening a cluster by dependency category and designing an interface several ways in parallel. |
 | `domain-modeling` | Build and sharpen a project's domain model — challenge terms against `GLOSSARY.md`, update it inline as terms resolve, and offer ADRs only for hard-to-reverse, surprising trade-offs. |
 
-Upstream, `improve-codebase-architecture` is composed from other skills: it calls `codebase-design`, `grilling`, and `domain-modeling` through the Skill tool, so all four are replicated together. This is a deliberate exception to [Skill Self-Containment](#skill-self-containment) — installing `improve-codebase-architecture` on its own leaves those calls unresolved. `improve-codebase-architecture` and `domain-modeling` read and write `GLOSSARY.md`, where this repo's design skills use `CONTEXT.md`.
-
-### Productivity
-
-From [mattpocock/skills](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md).
-
-| Skill | Purpose |
-| --- | --- |
-| `grilling` | Relentless interview that stress-tests a plan, decision, or idea — maps the decisions as a tree and asks every currently answerable question in numbered rounds with a recommended answer for each, dispatching sub-agents to look up facts instead of asking. |
+The replicated `domain-modeling` skill uses `GLOSSARY.md`. This repo's original design skills use `CONTEXT.md`.
 
 ### Code Style
 
