@@ -1,7 +1,10 @@
 ---
 name: blog-antipatterns
-description: Review a markdown software blog post against Michael Lynch's "Anti-Patterns in Software Blogging" — the meandering intro and preamble, assuming the reader knows what you know, overreliance on links, the sequel injection bug, excessive formality, and fumbled HTML basics (mobile overflow, unreadable text). Names the post's reference reader first, then reports each finding with its line, the rule it breaks, and a paste-ready rewrite; rendering issues markdown can't settle become targeted manual checks. Read-only — never edits the post. Use when a blog post or draft article needs reviewing before publishing — "review my blog post", "critique this draft", "check this post for blogging anti-patterns", "is this post ready to publish".
-argument-hint: "<path-to-post.md>"
+description: Use when asked to review a software blog post, critique a Markdown draft, or check publication readiness. Flag blogging anti-patterns with line references and suggested rewrites. Leave the post unchanged.
+metadata:
+  author: will-wright-eng
+  category: Writing
+  short-description: Review a software blog draft before publication
 ---
 
 <what-to-do>
@@ -14,7 +17,7 @@ Review the markdown blog post I point you at against the six anti-patterns in Mi
 
 ## Input
 
-One argument: the path to a markdown post (`.md`, `.mdx`, `.markdown`). If invoked without one, ask for it before doing anything else.
+Require one path to a Markdown post (`.md`, `.mdx`, or `.markdown`). If the path is missing, ask for it before starting the review.
 
 Separate what the reader reads from what they don't:
 

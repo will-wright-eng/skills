@@ -1,6 +1,10 @@
 ---
 name: design-readiness
 description: Audit a design/implementation/proposal markdown document for consistency with the codebase and its documented context (ADRs in docs/adr/, CONTEXT.md) and completeness of definition, then interview the user through drift fixes and unresolved design decisions — interview answers are the approval, so the revised document is applied once the findings are resolved. Use when a doc needs verifying before implementation — "is this consistent with the code and defined well enough to build?"
+metadata:
+  author: will-wright-eng
+  category: Design & Documentation
+  short-description: Check a design against the code before implementation
 ---
 
 <what-to-do>

@@ -1,7 +1,11 @@
 ---
 name: prune-comments
-description: Aggressively remove redundant comments from code files — deletes narration that restates the code, "pseudo-why" comments whose reason is already visible in the code, and step-heading comments over blocks; condenses verbose why-comments and doc comments to minimal technical language; never touches semantic comments (directives, pragmas, shebangs, license headers) or genuine why-comments. Doubt resolves toward deletion. Scopes to the diff against main (or a named base branch) by default, or sweeps a named path; optionally drives the comment ratio under a target percentage; modifies comments only, never code, and never markdown/docs. Use when comments are noisy or redundant — "remove redundant comments", "clean up the comments", "prune comments", "strip unnecessary comments", "too many AI comments", "comment ratio too high", "get comments under N%".
-argument-hint: "[<base-branch>|<path>] [<max-comment-ratio>%]"
+description: Use when asked to remove redundant or AI-generated comments, clean up noisy comments, or reduce the comment ratio. Edit only comments in a diff or path. Preserve directives and explanations of why the code works as it does.
+compatibility: Diff mode requires Git and a resolvable base branch. Path mode works without Git.
+metadata:
+  author: will-wright-eng
+  category: Refactoring
+  short-description: Remove redundant comments from a diff or path
 ---
 
 <what-to-do>
@@ -14,7 +18,7 @@ Strip redundant comments from code files. Default scope is the diff against `mai
 
 ## Scope
 
-Two modes, chosen by how I invoke you:
+Accept an optional base branch or path followed by an optional maximum comment ratio, such as `15%`. A percentage alone applies to the default diff.
 
 - **Diff mode (default)** — candidates are comments on lines added or modified in `git diff <base>...HEAD`, where `<base>` is `main` unless I name another branch. Pre-existing comments elsewhere in touched files are left alone. The diff locates candidates; it is not the context to judge them against — see below.
 - **Sweep mode** — I name a path (file, directory, or repo root); every comment under it is a candidate. The taxonomy and the doubt rule are the same as in diff mode. Sweep mode reaches comments humans wrote deliberately, so stale flags and code observations in the summary matter more — nobody is about to review this as a PR diff.

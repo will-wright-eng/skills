@@ -1,6 +1,10 @@
 ---
 name: create-context
 description: Build or refine a CONTEXT.md glossary through a question/answer session. Explores the codebase for candidate domain terms, then confirms each term, relationship, and ambiguity with the user one at a time — writing to CONTEXT.md only on confirmation. Use when a project's ubiquitous language needs capturing, or an existing CONTEXT.md needs auditing.
+metadata:
+  author: will-wright-eng
+  category: Design & Documentation
+  short-description: Build or audit a CONTEXT.md glossary
 ---
 
 <what-to-do>
