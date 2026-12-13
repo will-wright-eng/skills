@@ -1,20 +1,25 @@
 #!/usr/bin/env bash
 # Validate skill directories against the agentskills.io spec.
 #
-# Claude Code frontmatter extensions (argument-hint, context, ...) are not part
-# of the spec, so each skill is validated from a temp copy with those fields
-# stripped — every other spec check still applies. Accepts skill dirs or any
+# Only replicated skills may use upstream Claude Code frontmatter extensions.
+# Validate those from a temporary copy with the extensions stripped. Accepts skill dirs or any
 # repo-relative file paths under skills/<name>/ (as passed by the prek hook);
 # paths whose skill no longer exists are skipped.
-set -uo pipefail
+set -euo pipefail
 
 SKILLS_REF="skills-ref==0.1.1"
+replicated=$(jq -r 'keys[]' "$(dirname "$0")/replicated-skills.json")
 
 CLAUDE_CODE_FIELDS='agent|argument-hint|arguments|background|context|disable-model-invocation|disallowed-tools|effort|hooks|model|paths|shell|user-invocable|when_to_use'
 
 fail=0
 while IFS= read -r d; do
   [ -f "$d/SKILL.md" ] || continue
+  if ! grep -Fxq -- "${d#skills/}" <<<"$replicated"; then
+    uvx --from "$SKILLS_REF" agentskills validate "$d" || fail=1
+    continue
+  fi
+
   tmp=$(mktemp -d)
   cp -R "$d" "$tmp/"
   copy="$tmp/$(basename "$d")"
