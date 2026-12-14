@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Repo Is
 
-A collection of agent skills, packaged as a plugin (`.claude-plugin/plugin.json`, name `will-wright-eng-skills`) listed in a single-plugin marketplace (`.claude-plugin/marketplace.json`, name `will-wright-eng`), and installable via the README's per-agent plugin commands or `bunx --bun skills add https://github.com/will-wright-eng/skills`. There is no build or test suite — everything is markdown.
+A collection of agent skills, packaged as a plugin (`.claude-plugin/plugin.json`, name `will-wright-eng-skills`) listed in a single-plugin marketplace (`.claude-plugin/marketplace.json`, name `will-wright-eng`), with a root `plugin.json` in the open [Agent Plugins 1.0](https://github.com/agentplugins/agent-plugins-spec) format for Codex, Copilot, Cursor and Antigravity (it discovers every `skills/<name>/SKILL.md`, so it needs no per-skill registration), and installable via the README's per-agent plugin commands or `bunx --bun skills add https://github.com/will-wright-eng/skills`. There is no build or test suite — everything is markdown.
 
 ## Commands
 

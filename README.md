@@ -58,13 +58,14 @@ In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.c
 </details>
 
 <details>
-<summary><strong>Gemini CLI</strong> (manual updates)</summary>
+<summary><strong>Antigravity CLI</strong> (replaces Gemini CLI; manual updates)</summary>
 
 ```bash
-gemini skills install https://github.com/will-wright-eng/skills.git --path skills
+brew install --cask antigravity-cli
+agy plugin install https://github.com/will-wright-eng/skills
 ```
 
-Re-run the command to update.
+Needs `agy` 1.5.9 or later, which reads the root `plugin.json` ([Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) format). The CLI documents no update command: run `agy plugin uninstall will-wright-eng-skills`, then install again.
 
 </details>
 
