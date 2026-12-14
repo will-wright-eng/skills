@@ -1,0 +1,15 @@
+{
+  "name": "will-wright-eng",
+  "owner": {
+    "name": "will-wright-eng",
+    "url": "https://github.com/will-wright-eng"
+  },
+  "description": "will-wright-eng's agent skills, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "will-wright-eng-skills",
+      "source": "./",
+      "description": "Agent skills for design docs, ADRs, refactoring, auditing, autoresearch loops and agent specifications."
+    }
+  ]
+}
