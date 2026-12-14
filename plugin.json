@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "will-wright-eng-skills",
+  "description": "Agent skills for design docs, ADRs, refactoring, auditing, autoresearch loops and agent specifications.",
+  "author": {
+    "name": "will-wright-eng",
+    "url": "https://github.com/will-wright-eng"
+  },
+  "repository": "https://github.com/will-wright-eng/skills"
+}

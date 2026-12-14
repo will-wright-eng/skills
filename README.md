@@ -8,21 +8,85 @@ Agent skills have become a key component in constructing context for workflows a
 
 Browse this collection on [skills.sh](https://www.skills.sh/will-wright-eng/skills), including per-skill security audits.
 
-## Install
+## Installation (30-second setup)
+
+A plugin updates from this repo's marketplace. [skills.sh](https://www.skills.sh/will-wright-eng/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+
+<details>
+<summary><strong>Claude Code</strong></summary>
 
 ```bash
-bunx --bun skills add https://github.com/will-wright-eng/skills
+claude plugin install will-wright-eng-skills --marketplace will-wright-eng/skills
 ```
 
-This command uses the [vercel-labs/skills](https://github.com/vercel-labs/skills) CLI to implement skills in this repo.
+Needs Claude Code 2.1.275 or later. Auto-update is off for third-party marketplaces: turn it on for `will-wright-eng` under **Marketplaces** in `/plugin`, or update by hand with `claude plugin update will-wright-eng-skills@will-wright-eng`.
 
-## Update
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
 
 ```bash
-bunx --bun skills update
+codex plugin marketplace add will-wright-eng/skills
+codex plugin add will-wright-eng-skills@will-wright-eng
 ```
 
-Updates all installed skills; pass a name to update one (`bunx --bun skills update design-readiness`). The CLI has no version pinning — `update` re-fetches whatever is at the head of each source repo — so review the diff after updating.
+To update, run `codex plugin marketplace upgrade`.
+
+</details>
+
+<details>
+<summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
+
+```bash
+copilot plugin marketplace add will-wright-eng/skills
+copilot plugin install will-wright-eng-skills@will-wright-eng
+```
+
+Then, once, add to `~/.copilot/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "will-wright-eng": { "source": { "source": "github", "repo": "will-wright-eng/skills" }, "autoUpdate": true }
+  }
+}
+```
+
+In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/will-wright-eng/skills`.
+
+</details>
+
+<details>
+<summary><strong>Antigravity CLI</strong> (replaces Gemini CLI; manual updates)</summary>
+
+```bash
+brew install --cask antigravity-cli
+agy plugin install https://github.com/will-wright-eng/skills
+```
+
+Needs `agy` 1.5.9 or later, which reads the root `plugin.json` ([Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) format). The CLI documents no update command: run `agy plugin uninstall will-wright-eng-skills`, then install again.
+
+</details>
+
+<details>
+<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
+
+```bash
+bunx --bun skills add will-wright-eng/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+```
+
+This uses the [vercel-labs/skills](https://github.com/vercel-labs/skills) CLI. To update, run `bunx --bun skills update` (pass a name to update one, e.g. `bunx --bun skills update design-readiness`), and re-run `add` to pick up new skills. `update` re-fetches the head of this repo, so review the diff after updating.
+
+To install one skill exactly as it was at a commit, pin the installer and use the full SHA:
+
+```bash
+bunx --bun skills@1.11.0 add https://github.com/will-wright-eng/skills/tree/<full-sha>/skills/design-readiness --copy
+```
+
+`skills-lock.json` records the commit it came from.
+
+</details>
 
 ## Skill Frontmatter
 

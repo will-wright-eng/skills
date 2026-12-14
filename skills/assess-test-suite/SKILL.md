@@ -46,7 +46,7 @@ Find every test and how it runs:
 
 1. **Runners and configuration** — `pytest.ini` / `pyproject.toml`, `jest.config.*`, `vitest.config.*`, `playwright.config.*`, `go.mod`, `Cargo.toml`, `build.gradle`, `pom.xml`, `.rspec`, and the `test` scripts in `package.json`, `Makefile` or `justfile`.
 2. **Test files** — list them with the runner's own collector where one exists: `pytest --collect-only -q`, `jest --listTests`, `vitest list`, `go test -list . ./...`, `cargo test -- --list`, `playwright test --list`.
-3. **Where each suite runs** — after each edit, before commit (pre-commit hooks, an agent verify harness such as a `.claude/skills/verify/` skill or a documented `make verify`), or only in CI (which workflow jobs and steps).
+3. **Where each suite runs** — after each edit, before commit (pre-commit hooks, an agent verify harness such as a `verify` skill under `.claude/skills/` or `.agents/skills/`, or a documented `make verify`), or only in CI (which workflow jobs and steps).
 
 Summarize: runners, test file and case counts per suite, and the command and stage for each suite.
 
