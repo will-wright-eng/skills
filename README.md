@@ -145,6 +145,9 @@ Self-contained skills covering the design-doc lifecycle: verify a design before 
 | Skill | Purpose |
 | --- | --- |
 | `blog-antipatterns` | Review a markdown blog post against Michael Lynch's [Anti-Patterns in Software Blogging](https://refactoringenglish.com/blog/anti-patterns-software-blogging/) — meandering intros and preamble, assumed reader knowledge, links standing in for explanation, sequel openings, excessive formality, and mobile overflow / low-contrast text. Names the post's reference reader first, then reports each finding with its line and a paste-ready rewrite; rendering issues markdown can't settle become targeted manual checks. Read-only. |
+| `arrange-my-words` | Arrange your own words from an agent session, dictation or notes into a structured markdown draft without AI slop. Follows the structure the session already implies, or asks you to choose one, then moves your sentences without rewriting them. Agent replies and context appear only as editorial notes in comments, unused text is kept, and a bundled script marks any wording it can't trace to your source. |
+
+`arrange-my-words` needs `python3` for the wording check. Reading a saved session also needs the [`atuin`](https://github.com/atuinsh/atuin) CLI with thread capture on, plus `jq`.
 
 ### Auditing
 
