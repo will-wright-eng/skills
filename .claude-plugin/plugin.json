@@ -9,6 +9,7 @@
     "./skills/anneal",
     "./skills/prune-comments",
     "./skills/blog-antipatterns",
+    "./skills/arrange-my-words",
     "./skills/threads-audit",
     "./skills/state-machine-audit",
     "./skills/assess-test-suite",
