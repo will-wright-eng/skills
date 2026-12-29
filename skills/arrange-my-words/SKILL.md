@@ -1,7 +1,6 @@
 ---
 name: arrange-my-words
 description: Use after a long back-and-forth with an agent, or with a dictation, transcript or rough notes, when the user wants their own words arranged into a structured markdown draft without AI slop. Triggers include "arrange my words", "use my exact wording", "only my writing", "rearrange without modifying the text", and "turn this session into a draft". The user's words become the prose. Agent replies and context appear only as editorial notes in comments.
-compatibility: Reading a saved session by id needs the atuin CLI and jq.
 metadata:
   author: will-wright-eng
   category: Writing
@@ -34,17 +33,9 @@ Agent wording stays in a note even if I said "I like that" in the session. Mark 
 
 Take the source I name. If I name none, use this session.
 
-- **This session**: my messages only. If earlier turns were summarized or compacted away, a summary is not my wording: read the saved session instead, or tell me what is missing.
+- **This session**: my messages only. If earlier turns were summarized or compacted away, a summary is not my wording: read the full session instead if you can reach it, or tell me what is missing.
 - **A file**: a transcript, dictation or notes. In a transcript with several speakers, ask which one is me unless it's obvious. In notes that mix my writing with other text, ask how mine is marked.
-- **A saved session**: find it with `atuin threads search` or `atuin threads list`, then read the user turns:
-
-```sh
-atuin threads show <id> --style json | jq -r '
-  .messages[] | select(.role == "user")
-  | [.content[] | select(.type == "text") | .text] | join("\n")
-  | select(test("^\\s*<(realtime_delegation|agent-message|task-notification|system-reminder|command-|local-command)") | not)
-  | . + "\n"'
-```
+- **A saved session**: any export, log or history I point to, in whatever format it's stored. Read the user turns only. If you can't reach it, ask me for a file or a paste.
 
 The `user` role isn't proof that I wrote something. Drop injected context, subagent reports, skill text, command output and repeated copies of the same turn. A voice session often splits one sentence across several turns, so join those before judging them.
 
