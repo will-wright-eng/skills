@@ -61,7 +61,7 @@ The order I happened to say things in isn't a structure by itself, and neither i
 
 - Offer two or three structures, recommended one first and labeled "(Recommended)". Free text is always available, so never spend an option on "Other".
 - Each option's label names the arc. Its description says what opens, what it builds to, and what gets left out.
-- Show the section order in the option previews when the tool has them, with the idea of mine that anchors each section.
+- Show each option's section order, with the idea of mine that anchors each section: in the option previews when the tool has them, otherwise in the option's description or list item.
 - The question stands alone, so I can answer without scrolling back.
 - If only part is unsettled, keep the settled part and ask about the rest.
 
