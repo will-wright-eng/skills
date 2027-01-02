@@ -3,7 +3,7 @@
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
     hooks:
       - id: check-case-conflict
       - id: check-executables-have-shebangs
@@ -27,7 +27,7 @@ repos:
         exclude: *replicated_skills
 
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.48.0
+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47  # frozen: v0.50.1
     hooks:
       - id: markdownlint
         exclude: *replicated_skills
@@ -37,25 +37,25 @@ repos:
         entry: bash -c 'markdownlint "$@" || true' --
 
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.2
+    rev: 57b21406f092110c18776e39b0bda50d37c945c8  # frozen: v2.4.3
     hooks:
       - id: codespell
         args: ["--ignore-words=.codespell-ignore"]
         exclude: '\.git\/.*'
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1-1
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda  # frozen: v0.12.0.1-1
     hooks:
       - id: shellcheck
 
   - repo: https://github.com/maxwinterstein/shfmt-py
-    rev: v4.1.0
+    rev: 245d700036f97a6e7f8710b992e6c7c92f7a8124  # frozen: v4.3.0
     hooks:
       - id: shfmt
         args: [-w, -i, "2", -ci]
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.28.0
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
     hooks:
       - id: zizmor
 
