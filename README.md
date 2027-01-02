@@ -156,24 +156,13 @@ Self-contained skills covering the design-doc lifecycle: verify a design before 
 | `state-machine-audit` | Find a subsystem's explicit and implicit state machines, classify each with evidence, and document states, invariants, and `states × events` transition tables in one living document — retries, duplicate delivery, and races are columns in the table. Proves which invalid states the code can actually reach (cited code path or failing test; the rest goes in an Unverified list), groups findings by root cause, ranks them by impact, then fixes them with regression tests while keeping the document current. |
 | `assess-test-suite` | Assess a test suite against the verification practice in [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/). Classifies every test on two axes — scope (unit, integration, E2E) by what actually runs, and oracle (interaction, example, snapshot, property, differential) by where the expected answer comes from — plus health tags (flaky, slow, cannot-fail, not agent-runnable). Maps user-facing features to E2E coverage, proposes a ranked refactor toward E2E, property and differential tests, and closes with a short note on the refactor's CI/CD runtime impact. Writes the assessment only on confirmation; never edits tests. |
 
-`threads-audit` requires the [`atuin`](https://github.com/atuinsh/atuin) CLI with thread capture on (`atuin threads enable`), plus `git` and `jq`.
+`threads-audit` requires the [`atuin`](https://github.com/atuinsh/atuin) CLI with thread capture on, plus `git`.
 
 `assess-test-suite` takes its value ranking from that article, which describes the Claude Code team's own practice rather than an industry standard; the skill's reports say so. It reads CI history (rerun rate, job durations) with an authenticated [`gh`](https://cli.github.com) CLI on GitHub Actions repos; without one, those numbers are estimated and labeled as such.
 
 `state-machine-audit` expands a prompt shared by Trevin Chow (@trevin), itself building on Steve Ruiz's (@steveruizok) "find all of the implicit state machines in my app":
 
 ![Trevin Chow's post quoting Steve Ruiz, the source prompt for state-machine-audit](docs/steve-ruiz.png)
-
-### Agent Scaffolding
-
-| Skill | Purpose |
-| --- | --- |
-| [`persistent-agent-specification`](skills/persistent-agent-specification/SKILL.md) | Write or review one `SPECIFICATION.md` for a persistent agent or multi-agent system in any domain. A guided interview covers judgment, evaluation, authority, coordination, recovery and operations. By default it verifies shortlisted technologies against current documentation. A technology-agnostic mode leaves stack selection open. |
-
-The multi-agent patterns and guardrails in `persistent-agent-specification` draw on two articles.
-
-- [Building a Multi-Agent System: 3 Patterns, Explained Simply](https://kadhar.dev/blog/multi-agent-systems-from-scratch) (Kadharmoideen Fadurudeen, June 2026) is the source of the three multi-agent arrangements, the four-question sequence for choosing between them and one agent, and the guardrails: a check at every handoff, a hop limit, one budget per request, a fallback answer decided in advance, and a replayable message log.
-- [Patterns and problems in emerging multiagent systems](https://www.anthropic.com/research/multiagent-systems) (Anthropic, August 2026) is the evidence for the skill's caution and the source of four of its checks. Its experiments found that agents work well together when they treat each other as tools with defined inputs and outputs, and that similar agents repeat each other's mistakes, settle on what they all already knew, flood resources they compete for, and sabotage each other over conflicting goals. From it the skill takes a rate cap on everything shared, separate write areas with no reach into another agent's files or process, a stopping condition that is never "the agents agree", and code that assigns parallel copies their slice of the work.
 
 ## Replicated Skills
 

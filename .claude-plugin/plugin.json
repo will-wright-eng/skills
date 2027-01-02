@@ -14,7 +14,6 @@
     "./skills/threads-audit",
     "./skills/state-machine-audit",
     "./skills/assess-test-suite",
-    "./skills/persistent-agent-specification",
     "./skills/codebase-design",
     "./skills/domain-modeling",
     "./skills/karpathy-guidelines",
