@@ -8,6 +8,7 @@
     "./skills/create-context",
     "./skills/anneal",
     "./skills/prune-comments",
+    "./skills/same-but-smaller",
     "./skills/blog-antipatterns",
     "./skills/arrange-my-words",
     "./skills/threads-audit",
