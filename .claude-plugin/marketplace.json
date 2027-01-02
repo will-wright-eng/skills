@@ -9,7 +9,7 @@
     {
       "name": "will-wright-eng-skills",
       "source": "./",
-      "description": "Agent skills for design docs, ADRs, refactoring, auditing, autoresearch loops and agent specifications."
+      "description": "Agent skills for design docs, ADRs, refactoring, auditing and autoresearch loops."
     }
   ]
 }
