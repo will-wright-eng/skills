@@ -45,7 +45,7 @@ Accept an optional path to a package or test directory. Without a path, assess t
 Find every test and how it runs:
 
 1. **Runners and configuration** — `pytest.ini` / `pyproject.toml`, `jest.config.*`, `vitest.config.*`, `playwright.config.*`, `go.mod`, `Cargo.toml`, `build.gradle`, `pom.xml`, `.rspec`, and the `test` scripts in `package.json`, `Makefile` or `justfile`.
-2. **Test files** — list them with the runner's own collector where one exists: `pytest --collect-only -q`, `jest --listTests`, `vitest list`, `go test -list . ./...`, `cargo test -- --list`, `playwright test --list`.
+2. **Test files** — list them with the runner's own collector where one exists, without running the tests.
 3. **Where each suite runs** — after each edit, before commit (pre-commit hooks, an agent verify harness such as a `verify` skill under `.claude/skills/` or `.agents/skills/`, or a documented `make verify`), or only in CI (which workflow jobs and steps).
 
 Summarize: runners, test file and case counts per suite, and the command and stage for each suite.
@@ -62,10 +62,10 @@ Classify every test file (split per case where cases differ) with TAXONOMY.md: o
 
 Check the suite as a feedback loop:
 
-- **Flakiness** — static markers (retries, fixed sleeps, quarantine and skip markers) and, on GitHub Actions, CI history: `gh run list --workflow <file> --limit 200 --json attempt,conclusion,headSha` gives the rerun rate (`attempt > 1`) and same-commit flips (one `headSha` with both a failure and a success). For a few reruns, `gh run view <run-id> --attempt <n> --log-failed` names the test that flaked.
+- **Flakiness** — static markers (retries, fixed sleeps, quarantine and skip markers) and, on GitHub Actions, CI history through `gh`: the rerun rate, and same-commit flips (one commit with both a failure and a success). Read the failed logs of a few reruns to name the test that flaked.
 - **Failures that can't fail** — `continue-on-error`, `|| true`, swallowed exit codes, test jobs missing from the required checks, unconditional skips without a reason.
 - **Agent-runnable** — can an agent run each suite with one documented command, without secrets or manual setup? Is there a harness that boots and drives the app? The article calls that harness "your smoke test harness, so you want it rock solid."
-- **Independence** — can a change edit the checks that judge it without a second person seeing it? Look at CODEOWNERS coverage of test configuration, CI workflow files and snapshot directories, and at rulesets (`gh api "repos/{owner}/{repo}/rulesets"`, read-only; branch protection may need admin access, so report it unknown rather than guessing).
+- **Independence** — can a change edit the checks that judge it without a second person seeing it? Look at CODEOWNERS coverage of test configuration, CI workflow files and snapshot directories, and at the repository rulesets (read-only; branch protection may need admin access, so report it unknown rather than guessing).
 - **Tautologies and implementation coupling** — interaction-only tests, and doubles asserted to return what they were configured to return.
 
 ## Phase 4: feature map and candidates
@@ -112,7 +112,7 @@ Interview me through the draft: which changes to include (select many, grouped b
 
 Secondary to the proposal: once the changes are settled, add a short note on what they do to the pipeline as a whole. It informs where tests run and in what order changes land; it doesn't decide which tests are worth having.
 
-- **Baseline.** On GitHub Actions, take the median of recent successful runs on the default branch: `gh run list --workflow <file> --branch <default> --status success --limit 30 --json databaseId`, then `gh run view <run-id> --json jobs` for job and step durations. Note the critical path (the longest chain of `needs:` jobs), the setup steps versus the test step, the rerun rate from Phase 3, and runs per month. Without `gh` or GitHub Actions, estimate from test counts and the kinds of test, and label every number "estimated".
+- **Baseline.** On GitHub Actions, take the median job and step durations of about 30 recent successful runs on the default branch. Note the critical path (the longest chain of `needs:` jobs), the setup steps versus the test step, the rerun rate from Phase 3, and runs per month. Without `gh` or GitHub Actions, estimate from test counts and the kinds of test, and label every number "estimated".
 - **Impact.** For the proposal as a whole, state:
   - the change to the critical path — new E2E jobs that run in parallel may cost nothing in wall-clock until they become the longest job;
   - new setup cost, which usually outweighs the tests themselves: browser install, app build, containers;
@@ -159,6 +159,5 @@ For select-one and select-many, use the harness's structured question tool when 
 
 - [TAXONOMY.md](./TAXONOMY.md) — scope and oracle definitions, health tags, value tiers, ecosystem signals
 - [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) (Addy Osmani, November 2026) — the source of the value ranking, the feature map, the verify harness, observe mode, and the rules on flakiness and check independence
-- [GitHub REST API: workflow runs](https://docs.github.com/en/rest/actions/workflow-runs) — the run and job fields read by the flakiness check and the runtime note
 
 </supporting-info>

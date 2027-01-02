@@ -53,7 +53,7 @@ Tags record whether a test works as a feedback loop for an agent. They come from
 | Tag | Evidence that sets it |
 | --- | --- |
 | `doubles:none` / `doubles:edge` / `doubles:internal` | What the test replaces. `internal` = any double for the project's own code; record the count. |
-| `flaky` | CI history: a failure then a success on the same commit, or `run_attempt > 1` that passed. Static: retry decorators or config (`@pytest.mark.flaky`, `pytest-rerunfailures`, `jest.retryTimes`, Playwright `retries:`), fixed sleeps (`time.sleep`, `waitForTimeout`, `Thread.sleep`), skip or quarantine markers that mention flakiness. Static evidence alone tags `flaky?`. |
+| `flaky` | CI history: a failure then a success on the same commit, or a rerun that passed. Static: retry decorators or config (`@pytest.mark.flaky`, `pytest-rerunfailures`, `jest.retryTimes`, Playwright `retries:`), fixed sleeps (`time.sleep`, `waitForTimeout`, `Thread.sleep`), skip or quarantine markers that mention flakiness. Static evidence alone tags `flaky?`. |
 | `slow` | Too slow for the stage it runs in: noticeably slower than the rest of its suite, or heavy enough (browser, simulator, full app boot) that it belongs before commit or in CI rather than after every edit. |
 | `skipped` | Unconditionally skipped, or skipped on a condition that is always true in CI. Record the stated reason, if any. |
 | `cannot-fail` | It runs, but its failure cannot fail the build: `continue-on-error: true`, `\|\| true`, an exit code swallowed by a wrapper script, a job not listed as required. |
