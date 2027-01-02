@@ -12,6 +12,7 @@
     "./skills/blog-antipatterns",
     "./skills/arrange-my-words",
     "./skills/threads-audit",
+    "./skills/rhapsode-sweep",
     "./skills/state-machine-audit",
     "./skills/assess-test-suite",
     "./skills/codebase-design",
