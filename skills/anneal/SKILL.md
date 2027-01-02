@@ -30,21 +30,15 @@ Never propose work on a cold file just because it looks bad.
 
 ## Tooling: hc
 
-[hc](https://github.com/will-wright-eng/hc) computes decay-weighted churn × complexity quadrants with rename tracking, a 14-day file age floor, and a versioned JSON envelope.
+[hc](https://github.com/will-wright-eng/hc) computes decay-weighted churn × complexity quadrants with rename tracking. `hc analyze --json` is the entry point; read `hc --help` and the output itself for what else the installed version offers.
 
 - Check `command -v hc`. If missing, offer `go install github.com/will-wright-eng/hc/cmd/hc@latest`.
 - If declined or unavailable, use the raw-git fallbacks below and say so — results are coarser (no decay weighting, no rename tracking).
-- If the repo has generated/vendored noise, offer to bootstrap `.hcignore` first: run `hc md ignore`, fulfill the emitted prompt yourself, and confirm the content with me before writing the file.
+- If the repo has generated/vendored noise, offer to bootstrap a `.hcignore` first, and confirm the content with me before writing the file.
 
 ## Phase 1: locate
 
-If I named a file, still run the analysis — it supplies the baseline and shows where the file sits in the repo's distribution. If I didn't, rank candidates:
-
-```sh
-hc analyze --json > /tmp/hotspots.json
-jq -r '.files[] | select(.quadrant == "hot-critical")
-  | [.path, .weighted_commits, .complexity, .lines, .authors] | @tsv' /tmp/hotspots.json
-```
+If I named a file, still run the analysis — it supplies the baseline and shows where the file sits in the repo's distribution. If I didn't, rank the hot-critical files.
 
 Present the shortlist with **absolute numbers alongside the quadrant label**. Quadrants are relative to the repo's own median — in a repo where everything churns, half the files are "cold" by construction, so the label alone can mislead. A hot-critical file with a single author is also a knowledge silo; say so.
 
@@ -76,7 +70,7 @@ Three independent evidence axes over the target file. **Propose a cut only where
 
 3. **Internal reference graph** — which symbols inside the file call each other. Weakly-connected components are cheap cuts; the tangled center is where interview effort goes.
 
-If hc ships `--coupling` ([proposal 012](https://github.com/will-wright-eng/hc/blob/main/docs/proposals/012-change-coupling.md)), use it for the file-level co-change partners. Until then, the pair-count fallback below.
+For file-level co-change partners, use hc's change coupling if it reports any, otherwise the pair-count fallback below.
 
 ## Phase 4: interview
 
@@ -111,20 +105,14 @@ For select-one and select-many, use the harness's structured question tool when 
 
 When every seam is resolved, propose the plan document — default path `docs/plans/anneal-<module>.md`, confirm path and content before writing. It contains:
 
-- **Baseline** — the target's row from the hc envelope (weighted commits, complexity, lines, authors, quadrant) plus the repo thresholds, dated.
+- **Baseline** — hc's numbers for the target plus the repo thresholds, dated.
 - **Target decomposition** — each piece: name, the symbols it takes, its interface, and its expected temperature (which piece stays hot by design).
 - **Migration order** — strangler-fig: introduce the interface at the seam → redirect consumers one slice at a time → move symbols → delete from the god module. Each step sized to a reviewable PR; dependencies point from volatile to stable at every intermediate state.
 - **Done definition** — see below.
 
 ## Measuring success
 
-After slices land, re-measure:
-
-```sh
-hc analyze --json --no-min-age --files-from new-files.txt
-```
-
-`--files-from` shrinks the rows but thresholds stay computed on the full corpus — exactly right here. `--no-min-age` is required: freshly split files are otherwise excluded by the 14-day age floor, and are mechanically "cold" under the median split regardless — treat early post-split numbers as provisional and say so.
+After slices land, re-run hc on the new files. Keep the thresholds computed on the whole repo, and turn off any minimum file age, which would hide freshly split files. New files look "cold" until they collect history, so treat early numbers as provisional and say so.
 
 The refactor worked when: the volatile extract stays hot but its churn no longer co-changes with the stable core; the stable core drifts cold; and if the repo runs hc's PR annotations, the hot-critical warnings stop firing on PRs that used to trip them.
 
@@ -138,13 +126,13 @@ The refactor worked when: the volatile extract stays hot but its churn no longer
 
     Cross with `wc -l` as the complexity proxy and note the method downgrade.
 
-- **File-level co-change partners** — group `git log --name-only --pretty=format:'@%H'` output per commit, skip commits with >50 files, count pairs involving the target. Mirror hc proposal 012's floors: keep pairs with support ≥ 5 and confidence ≥ 0.5 (co-changes ÷ target's total changes).
+- **File-level co-change partners** — group `git log --name-only --pretty=format:'@%H'` output per commit, skip commits with >50 files, count pairs involving the target. Keep pairs with support ≥ 5 and confidence ≥ 0.5 (co-changes ÷ target's total changes).
 
 ## References
 
 - Adam Tornhill, *Your Code as a Crime Scene* — hotspots, temporal coupling, the heat rule.
 - John Ousterhout, *A Philosophy of Software Design* — deep modules; basis of LANGUAGE.md.
 - Robert Martin, component principles — Common Closure (things that change together stay together), Stable Dependencies (depend toward stability).
-- [will-wright-eng/hc](https://github.com/will-wright-eng/hc) — hot/cold analysis CLI; JSON envelope schema in `internal/schema`.
+- [will-wright-eng/hc](https://github.com/will-wright-eng/hc) — hot/cold analysis CLI.
 
 </supporting-info>
